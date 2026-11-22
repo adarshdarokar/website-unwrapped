@@ -315,9 +315,8 @@ const Index = () => {
               {/* Overview Tab */}
               <TabsContent value="overview" className="mt-0">
                 <Suspense fallback={<CardFallback h={500} />}>
-                <div className="grid grid-cols-1 md:grid-cols-[1fr_280px] xl:grid-cols-[1fr_320px] gap-4">
-                  <div className="space-y-4">
-                    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <motion.div className="min-w-0 lg:col-span-2" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
                       <AnalysisSummary
                         url={result.url}
                         score={result.score}
@@ -328,26 +327,30 @@ const Index = () => {
                         onExport={() => setShowExport(true)}
                       />
                     </motion.div>
-                    
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.15 }}>
-                        <PerformanceInsights 
-                          meta={result.meta} 
-                          images={result.images}
-                          score={result.score}
-                        />
-                      </motion.div>
-                      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.25 }}>
-                        <AccessibilityScore
-                          images={result.images}
-                          meta={result.meta}
-                          colors={result.colors}
-                          fonts={result.fonts}
-                        />
-                      </motion.div>
-                    </div>
 
-                    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.35 }}>
+                    <motion.div className="min-w-0" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 }}>
+                      <QualityScore score={result.score} meta={result.meta} />
+                    </motion.div>
+                    <motion.div className="min-w-0" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.15 }}>
+                      <SEOOverview url={result.url} meta={result.meta} images={result.images} />
+                    </motion.div>
+                    <motion.div className="min-w-0" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.2 }}>
+                      <PerformanceInsights
+                        meta={result.meta}
+                        images={result.images}
+                        score={result.score}
+                      />
+                    </motion.div>
+                    <motion.div className="min-w-0" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.25 }}>
+                      <AccessibilityScore
+                        images={result.images}
+                        meta={result.meta}
+                        colors={result.colors}
+                        fonts={result.fonts}
+                      />
+                    </motion.div>
+
+                    <motion.div className="min-w-0 lg:col-span-2" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3 }}>
                       <DesignInsights
                         colors={result.colors}
                         fonts={result.fonts}
@@ -356,11 +359,10 @@ const Index = () => {
                       />
                     </motion.div>
 
-                    {/* Score Breakdown with Suggestions */}
-                    <motion.div
+                    <motion.div className="min-w-0 lg:col-span-2"
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: 0.45 }}
+                      transition={{ duration: 0.4, delay: 0.4 }}
                     >
                       <ScoreBreakdown
                         score={result.score}
@@ -369,16 +371,6 @@ const Index = () => {
                         suggestions={(result as any).suggestions}
                       />
                     </motion.div>
-                  </div>
-
-                  <div className="space-y-4 md:sticky md:top-20 md:self-start">
-                    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.1 }}>
-                      <QualityScore score={result.score} meta={result.meta} />
-                    </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.2 }}>
-                      <SEOOverview url={result.url} meta={result.meta} images={result.images} />
-                    </motion.div>
-                  </div>
                 </div>
                 </Suspense>
               </TabsContent>
