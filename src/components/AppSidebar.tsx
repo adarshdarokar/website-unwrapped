@@ -63,7 +63,7 @@ function RailItem({ label, icon: Icon, active, expanded, onClick }: RailItemProp
         <span
           aria-hidden
           className={cn(
-            "absolute left-0 top-1/2 -translate-y-1/2 w-0.5 rounded-r-full bg-primary",
+            "absolute left-1 top-1/2 -translate-y-1/2 w-[3px] rounded-full bg-primary",
             expanded ? "h-5" : "h-4"
           )}
         />
@@ -106,10 +106,10 @@ function RailContent({ expanded, onAction }: { expanded: boolean; onAction?: () 
         aria-label="web-vision home"
         className={cn(
           "flex items-center mb-4 min-w-0 rounded-xl transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]",
-          expanded ? "px-0.5 justify-start" : "justify-center"
+          expanded ? "px-2 py-1 justify-start" : "justify-center"
         )}
       >
-        <Logo height={expanded ? 26 : 18} fitWidth={!expanded} priority />
+        <Logo height={expanded ? 40 : 18} fitWidth={!expanded} priority />
       </button>
 
       {expanded && (
