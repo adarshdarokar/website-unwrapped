@@ -1,12 +1,13 @@
-# Remove Dark Mode
+# Align page cards and spacing
 
-## What will change
-- Remove every visible theme switcher from the sidebar, sign-in page, shared analysis page, settings, and command menu.
-- Remove theme state, saved-theme handling, dark-mode keyboard behavior, and the unused theme-toggle component.
-- Remove dark CSS variants, dark color overrides, and class-based dark-mode configuration while retaining each existing light-mode value unchanged.
-- Keep chart theming permanently on its current light palette.
+## Scope
+Polish card edges, spacing, and containment on the home, pricing, history, and settings screens. Preserve the existing light palette, content, layout intent, interactions, animations, and account behavior; do not include sign-in or unrelated pages.
+
+## Approach
+- Review the existing card and spacing patterns on each requested screen.
+- Make small styling-only adjustments so card borders, corner treatment, interior padding, and gaps feel consistent and remain inside their parent widths.
+- Check the four screens at narrow phone, phone, tablet, and desktop widths; adjust only visible clipping or alignment issues.
 
 ## Verification
-- Search the app for any remaining dark-theme controls, logic, selectors, or utility variants.
-- Confirm the app builds successfully and renders in light mode even if an old `dark` class or saved theme exists.
-- Check key public and signed-in screens without changing layout or behavior beyond removing theme controls.
+- Confirm the preview builds cleanly.
+- Inspect the requested screens at 320px, 390px, 768px, and 1280px for clipped edges, uneven spacing, or horizontal overflow.
