@@ -27,12 +27,14 @@ export function HeroPreviewCard() {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="relative max-w-lg mx-auto mt-10 sm:mt-12"
+      className="relative isolate max-w-lg mx-auto mt-8 sm:mt-12"
     >
-      {/* Subtle glow */}
-      <div className="absolute inset-0 bg-primary/5 blur-3xl rounded-full scale-150 -z-10" />
+      {/* Keep the ambient glow within the preview card's footprint. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[2rem]">
+        <div className="absolute inset-3 rounded-full bg-primary/10 blur-3xl sm:inset-4" />
+      </div>
       
-      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-[var(--shadow-elevated)]">
+      <div className="glass-card p-4 sm:p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-4 sm:mb-5">
           <div className="flex items-center gap-2">
